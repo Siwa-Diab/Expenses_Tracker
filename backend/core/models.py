@@ -20,24 +20,6 @@ class Category(models.Model):
     
     def __str__(self):
         return self.name
-
-class Video(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    title = models.CharField(max_length=255)
-    url = models.URLField()
-    thumbnail = models.URLField(blank=True)  # New field for video thumbnails
-    description = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)  # New field
-    
-    view_count = models.PositiveIntegerField(default=0)
-    likes_count = models.PositiveIntegerField(default=0)
-    comments_count = models.PositiveIntegerField(default=0)
-
-    def __str__(self):
-        return self.title
-
-
-
 class Income(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="incomes")

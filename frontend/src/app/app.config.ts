@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'; // Import provideHttpClient
 import { routes } from './app.routes';
 import { AuthService } from './auth.service';
-import { ExpenseService } from './expense.service';
 import { UserService } from './user.service'; // Import the new service
 
 export const appConfig: ApplicationConfig = {
@@ -11,7 +10,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptorsFromDi()), // Provide HttpClient
     AuthService,
-    ExpenseService,
     UserService // Add UserService to providers
   ]
 };

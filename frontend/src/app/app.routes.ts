@@ -7,7 +7,7 @@ import { LayoutComponent } from './layout/layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from './auth.guard'; // Import the AuthGuard
 import { IncomeComponent } from './income/income.component'; // Import the IncomeComponent
-import { ExpensesComponent } from './expenses/expenses.component'; // Import the ExpensesComponent
+
 
 
 export const routes: Routes = [
@@ -31,7 +31,7 @@ export const routes: Routes = [
       // Child routes that will be rendered inside the LayoutComponent's <router-outlet>
       { path: 'dashboard', component: DashboardComponent },
       { path: 'incomes', component: IncomeComponent },
-      { path: 'expenses', component: ExpensesComponent },
+   
 
 
 

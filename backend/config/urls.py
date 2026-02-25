@@ -19,8 +19,6 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from core.views import (
-    CategoryList,
-    UpdateExpenseView,
     UserRegistrationView, 
     UserLoginView,
     UserIncomeView,
@@ -31,15 +29,6 @@ from core.views import (
     BaseView,
     DashboardView,
     income_list,
-    AddExpenseView,
-    ExpenseListView,
-    ExpensesPageView,
-    AddExpenseViewFront,
-    UpdateExpenseViewFront,
-    DeleteExpenseView,
-    MonthlyExpenseSummaryView,
-    CategoryExpenseSummaryView,
-    UserProfileView,
     ProfileView,
     LogoutView,
 )
@@ -51,16 +40,6 @@ urlpatterns = [
     path('users/login/', UserLoginView.as_view(), name='user-login'),
     path('incomes/', UserIncomeView.as_view(), name='user-incomes'),
     path('incomes/<uuid:user_id>/', IncomeDetailView.as_view(), name='income-detail'),
-    path('expenses/add/<uuid:user_id>/<str:category_name>/', AddExpenseView.as_view(), name='add-expense'),
-    path('expenses/<uuid:user_id>/', ExpenseListView.as_view(), name='list-expenses'),  # Updated to include user_id
-    path('expenses/update/<uuid:expense_id>/', UpdateExpenseView.as_view(), name='update-expense'),
-    path('expenses/delete/<uuid:expense_id>/', DeleteExpenseView.as_view(), name='delete_expense'),
-    path('expenses/<uuid:user_id>/monthly-summary/', MonthlyExpenseSummaryView.as_view(), name='monthly-summary'),
-    path('expenses/<uuid:user_id>/category-summary/', CategoryExpenseSummaryView.as_view(), name='category-summary'),
-    path('users/profile/', UserProfileView.as_view(), name='api-profile'),
-
-    
-    path('categories/', CategoryList.as_view(), name='category-list'),
     # Frontend views
     path('register/', RegistrationView.as_view(), name='register'),
     path('login/', LoginView.as_view(), name='login'),
@@ -70,8 +49,5 @@ urlpatterns = [
     path('', LoginView.as_view(), name='home'),  # Default to login
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
     path('incomes-list/', income_list, name='frontend-income-list'),  # Add this line  # Add this line
-    path('expenses/view', ExpensesPageView.as_view(), name='frontend-expense-list'),  # Add this line
-    path('expenses/add/', AddExpenseViewFront.as_view(), name='add_expense'),
-    path('expenses/update/<uuid:expense_id>/', UpdateExpenseViewFront.as_view(), name='update_expense'),
     path('profile/', ProfileView.as_view(), name='profile'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
